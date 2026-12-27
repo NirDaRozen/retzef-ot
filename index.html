@@ -1,6 +1,81 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>רצף | ניהול הפניות</title><link rel="stylesheet" href="style.css">
-<body><aside><div class="brand"><svg viewBox="0 0 48 48" width="44" fill="none" stroke-width="7" stroke-linecap="round"><path d="M20 10a7 7 0 0 1 14 0v12H10a7 7 0 0 1 0-14" stroke="#76e2d1"/><path d="M28 38a7 7 0 0 1-14 0V26h24a7 7 0 0 1 0 14" stroke="white"/></svg><div>רצף<small>ריפוי בעיסוק · מאוחדת</small></div></div><nav></nav><footer></footer></aside>
-<header><span id="date"></span><button id="sync"></button></header>
-<main><div class="flex"><h1></h1><div class="actions"><button id="excel"></button><button class="primary" id="add"></button></div></div>
-<section id="metrics"></section><article><div id="tools"><label id="search"><input type="search" placeholder="חיפוש לפי שם או מספר הפניה" aria-label="חיפוש"></label><button id="filter"></button><button id="sort"></button><span id="count"></span></div><div id="list"></div></article><section id="other"></section></main>
-<dialog></dialog><output role="status"></output><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#132e43" />
+    <title>רצף | ניהול הפניות</title>
+    <link
+      rel="preload"
+      href="400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#workspace">דילוג לתוכן הראשי</a>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="44" aria-hidden="true">
+          <path fill="#5fe0cf" d="M24 23Q0 26 3 3Q25 0 24 23" />
+          <path fill="#e6fffb" d="M26 23Q23 0 46 3Q49 25 26 23" />
+          <path fill="#5fe0cf" d="M26 25Q49 22 46 45Q23 48 26 25" />
+          <path fill="#e6fffb" d="M24 25Q27 48 3 45Q0 22 24 25" /></svg
+        ><span>רצף</span>
+      </div>
+      <div class="unit">ריפוי בעיסוק <span>·</span> מאוחדת</div>
+      <nav aria-label="ניווט ראשי"></nav>
+      <div class="ribbon" aria-hidden="true"></div>
+      <footer></footer>
+    </aside>
+    <header>
+      <div id="date"></div>
+      <div class="mobileBrand">רצף <span>· ריפוי בעיסוק</span></div>
+      <div class="actions">
+        <button id="sync"></button
+        ><button
+          id="access"
+          aria-label="אפשרויות נגישות ותצוגה"
+          title="אפשרויות נגישות"
+        ></button>
+      </div>
+    </header>
+    <main id="workspace" tabindex="-1">
+      <div class="hero flex">
+        <div>
+          <h1 tabindex="-1"></h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="actions">
+          <button id="excel"></button><button class="primary" id="add"></button>
+        </div>
+      </div>
+      <section id="metrics" aria-label="סינון לפי שלב ההפניה"></section>
+      <article aria-label="רשימת הפניות">
+        <div id="quick" role="group" aria-label="תצוגה מהירה"></div>
+        <div id="tools">
+          <label id="search"
+            ><input
+              type="search"
+              placeholder="חיפוש לפי שם, מספר הפניה או טיפול"
+              aria-label="חיפוש הפניה"
+              aria-keyshortcuts="Control+k Meta+k"
+            /><kbd dir="ltr">Ctrl K</kbd></label
+          >
+          <button id="filter"></button
+          ><button id="sort" aria-label="מיון הפניות"></button>
+        </div>
+        <div id="chips"></div>
+        <div id="list"></div>
+        <div id="pager"></div>
+      </article>
+      <section id="other"></section>
+    </main>
+    <dialog aria-labelledby="dialogTitle"></dialog>
+    <output role="status"></output>
+    <div class="sr" id="count" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
